@@ -1,0 +1,38 @@
+.animated-link {
+    display: inline-block;
+    position: relative;
+}
+
+.particles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+}
+.particle {
+    position: absolute;
+    top: -25px;
+    width: 2px;
+    height: 2px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 50%;
+    opacity: 0.7;
+    filter: drop-shadow(0px 0px 2px rgb(47, 255, 0));
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+

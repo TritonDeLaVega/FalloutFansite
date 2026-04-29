@@ -1,0 +1,411 @@
+header {
+    box-sizing: border-box;
+    /* Inclut les paddings et bordures dans la largeur totale */
+}
+
+header img {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    display: block;
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+}
+.footer-buttons {
+    margin-top: auto; /* Pousse la section vers le bas */
+    text-align: center;
+    width: 100%; /* S'étend sur toute la largeur */
+    padding: 10px 0;
+}
+
+
+/* Styles globaux */
+body {
+    display: flex;
+    flex-direction: column; /* Organise le contenu verticalement */
+    justify-content: space-between; /* Espace entre le haut et le bas */
+    align-items: center;
+    min-height: 100vh; /* Prend toute la hauteur de la fenêtre */
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    background-size: 100% 100%;
+    background-position: center top;
+    background-attachment: fixed;
+    background-repeat: no-repeat; /* Empêche la répétition de l'image */
+    transition: background-image 3s ease-in-out; /* Transition pour le fondu */
+    color: white;
+}
+
+
+/* Contenu principal */
+.content {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 50px;
+    text-align: center;
+    max-width: 800px;
+    width: 100%;
+}
+
+/* Titres */
+h1 {
+    font-size: 50px;
+    margin-bottom: 5px;
+    color: #00FF00;
+    text-shadow: 0 0 10px #00FF00;
+}
+
+/* Paragraphes */
+p {
+    font-family: 'Audiowide', sans-serif; /* Application de la police Audiowide */
+    font-size: 18px;
+    text-shadow: 0 0 10px #00FF00;
+}
+
+/* Icônes */
+.small-icon {
+    width: 30px;
+    height: 30px;
+    vertical-align: middle;
+    margin: 0 5px;
+}
+
+/* Horloge */
+#datetime {
+    font-size: 20px;
+    /* Plus gros */
+    font-weight: bold;
+    color: #FFD700;
+    /* Doré */
+    text-shadow: 0 0 10px #FFD700;
+}
+
+/* Auteur */
+#author {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+#author img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    /* Rendre l'image ronde */
+    margin-right: 15px;
+}
+
+#author p {
+    font-size: 18px;
+    margin: 0;
+}
+
+
+/* Sous-titres H2 en jaune doré fluo */
+h2 {
+    color: #FFD700;
+    /* Jaune doré fluo */
+    text-shadow: 0 0 10px #FFD700;
+    /* Effet de lueur */
+}
+
+/* Paragraphes personnalisés en blanc */
+p.custom-paragraph {
+    color: white;
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 15px 0;
+    font-family: 'Audiowide', sans-serif; /* Application de la police Audiowide */
+}
+
+/* Style pour les boutons */
+a.btn {
+    display: inline-block;
+    background-color: #00FF00;
+    /* Vert fluo */
+    color: black;
+    font-size: 18px;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-top: 20px;
+    box-shadow: 0 0 10px #00FF00;
+    transition: background-color 0.3s ease;
+}
+
+a.btn:hover {
+    background-color: #FFD700;
+    /* Jaune doré fluo au survol */
+    box-shadow: 0 0 15px #FFD700;
+}
+
+/* Style pour l'image de la radio activable */
+#radio-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+#radio-button {
+    cursor: pointer;
+    width: 280px;
+    /* Petite taille de l'image, tu peux ajuster */
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Effet néon vert fluo au survol */
+#radio-button:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+    filter: drop-shadow(0 0 10px #00ff00);
+}
+
+/* Style pour centrer la barre de lecture */
+.iframe-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Centre horizontalement */
+    margin-top: 10px;
+    /* Ajoute un espace entre l'image et la barre */
+}
+
+.vibration {
+    animation: vibration 0.5s infinite ease-in-out;
+}
+
+/* Par défaut, les images rempliront leur conteneur */
+.grid-item {
+    width: 100%;
+    height: 200px; /* Choisis une hauteur fixe pour garantir que toutes les images ont la même taille */
+    padding-right: 0%;
+    padding-left: 0%;
+    padding-top: 0%;
+    padding-bottom: 0%;
+    object-fit: cover; /* Remplir l'espace sans couper l'image */
+    border-radius: 5px;
+    transition: transform 0.3s ease-in-out, object-fit 0.3s ease-in-out; /* Transition fluide pour le survol */
+}
+
+/* Lors du survol, les images garderont leur taille d'origine sans être coupées */
+.grid-item:hover {
+    transform: scale(3);
+    object-fit: contain; /* Assure que l'image entière est visible sans être coupée */
+}
+
+/* Pour s'assurer que les items de la grid restent alignés */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* cacher élément au départ */
+.hidden {
+    display: none;
+}
+
+#toggleGrid {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+}
+
+#toggleGrid:hover {
+    transform: scale(1.1);
+}
+#toggleGrid:hover .arrow-gif {
+    transform: scale(1.5); /* Agrandit de 150% */
+    transition: transform 0.3s ease; /* Animation fluide */
+}
+
+.arrow-gif {
+    width: 80px; /* Augmentez cette valeur selon vos besoins */
+    height: auto; /* Garde les proportions du GIF */
+    transition: transform 0.3s ease; /* Animation fluide pour l'agrandissement */
+    animation: blink 0.5s infinite; /* Animation de clignotement avec une fréquence de 0.5s */
+}
+
+
+.rotated {
+    transform: rotate(90deg); /* Rotation après clic */
+    transition: transform 0.3s ease; /* Transition fluide */
+}
+
+/* Conteneur du carrousel */
+.carousel-container {
+    position: relative;
+    width: 300px; /* Largeur correspondant à un seul article */
+    margin: 0 auto; /* Centré */
+    overflow: hidden; /* Cache les articles en dehors du cadre */
+}
+
+/* Liste des articles */
+.shop-carousel {
+    display: flex;
+    transition: transform 0.5s ease-in-out; /* Animation fluide */
+    gap: 0; /* Pas d'espacement entre les articles */
+    width: 100%; /* Alignement global */
+}
+
+/* Chaque article */
+.carousel-item {
+    flex: 0 0 300px; /* Chaque article prend exactement 300px */
+    max-width: 300px;
+    text-align: center;
+    margin: 0; /* Pas d'espacement supplémentaire */
+    position: relative; /* Nécessaire pour gérer l'alignement absolu de l'image */
+    overflow: visible; /* Permet à l'image de sortir du cadre lors du zoom */
+}
+
+/* Images dans les articles */
+.carousel-item img {
+    width: 100%; /* Remplit la largeur de l'article */
+    height: auto;
+    margin: 0 auto;
+    transition: transform 0.3s ease; /* Animation fluide */
+    display: block; /* Empêche les espaces autour de l'image */
+    object-fit: cover; /* Permet à l'image de remplir le cadre sans être coupée */
+    object-position: center center; /* Centrer l'image dans son conteneur */
+}
+
+/* Zoom lors du survol */
+.carousel-item:hover img {
+    transform: scale(1.5); /* Zoom à 1.5x lors du survol */
+    transform-origin: center center; /* Zoom centré pour éviter que l'image dépasse trop */
+    cursor: zoom-in; /* Change le curseur pour indiquer qu'on peut zoomer */
+}
+/* Classe pour les images zoomables */
+.zoomable-image {
+    cursor: pointer; /* Change le curseur au survol de l'image */
+    transition: transform 0.3s ease; /* Animation pour un zoom fluide */
+    width: 100%; /* Assure que l'image prend la largeur du conteneur */
+}
+
+/* Classe pour l'état zoomé */
+.zoomed-in {
+    transform: scale(2); /* Agrandir l'image */
+    z-index: 1000; /* S'assurer que l'image zoomée soit au-dessus des autres éléments */
+    position: relative;
+}
+
+
+.carousel-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    max-width: 600px; /* Ajuste à la largeur du carrousel */
+    margin: auto;
+}
+
+/* Boutons de navigation */
+.carousel-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.prev-button {
+    left: 70px; /* Position à gauche */
+    top: 150px;
+}
+
+.next-button {
+    right: 70px; /* Position à droite */
+    top: 150px;
+}
+
+.carousel-button img {
+    width: 70px !important;
+    height: auto !important;
+}
+
+.prev-button img {
+    transform: scaleX(-1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .shop-grid {
+        grid-template-columns: repeat(2, 1fr); /* Deux colonnes pour les écrans moyens */
+    }
+}
+
+@media (max-width: 480px) {
+    .shop-grid {
+        grid-template-columns: 1fr; /* Une seule colonne pour les petits écrans */
+    }
+}
+
+@keyframes blink {
+    0%, 100% {
+        filter: brightness(1) drop-shadow(0 0 0 yellow); /* État normal */
+    }
+    50% {
+        filter: brightness(2) drop-shadow(0 0 10px yellow); /* Fluorescence jaune */
+    }
+}
+@keyframes vibration {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(-2px, -2px) rotate(-2deg);
+    }
+    50% {
+        transform: translate(2px, 2px) rotate(2deg);
+    }
+    75% {
+        transform: translate(-1px, 1px) rotate(-1deg);
+    }
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    #author img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .small-icon {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 24px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    #author img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .small-icon {
+        width: 15px;
+        height: 15px;
+    }
+}
