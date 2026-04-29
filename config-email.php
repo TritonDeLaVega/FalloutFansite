@@ -6,7 +6,7 @@
  */
 
 // 🔧 CONFIGURATION REQUISE
-define('ADMIN_EMAIL', 'admin@falloutfansite.com'); // ⚠️ À REMPLACER par votre email
+define('ADMIN_EMAIL', 'jacksaladin.js@gmail.com'); // Email administrateur
 define('SITE_NAME', 'Fallout Fan Site');
 define('SENDER_EMAIL', 'noreply@falloutfansite.com');
 
