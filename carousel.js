@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Après la transition, si on est sur un clone du début, retourner silencieusement à la fin
         setTimeout(() => {
             if (currentIndex < realItemCount) {
-                currentIndex = items.length - 2 * realItemCount;
+                currentIndex = items.length - realItemCount - 1;
                 updateCarousel(false);
             }
         }, 500);
