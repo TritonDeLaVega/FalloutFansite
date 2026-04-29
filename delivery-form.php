@@ -152,26 +152,35 @@
                 cartData: JSON.parse(sessionStorage.getItem('falloutCart') || '[]')
             };
 
-            // Afficher le message de succès
-            document.getElementById('form-container').style.display = 'none';
-            document.getElementById('success-container').style.display = 'block';
-            document.getElementById('confirm-email').textContent = formData.email;
+            // Envoyer les données au serveur pour traitement et emails
+            fetch('process-order.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Afficher le message de succès
+                document.getElementById('form-container').style.display = 'none';
+                document.getElementById('success-container').style.display = 'block';
+                document.getElementById('confirm-email').textContent = formData.email;
 
-            // Envoyer les données au serveur (optionnel - pour sauvegarde ou email)
-            // À implémenter: fetch('process-order.php', {
-            //     method: 'POST',
-            //     body: JSON.stringify(formData)
-            // });
+                // Vider le panier après confirmation
+                sessionStorage.removeItem('falloutCart');
+                sessionStorage.removeItem('falloutCart-total');
+                sessionStorage.removeItem('transactionId');
 
-            // Vider le panier après confirmation
-            sessionStorage.removeItem('falloutCart');
-            sessionStorage.removeItem('falloutCart-total');
-            sessionStorage.removeItem('transactionId');
-
-            // Rediriger après 5 secondes
-            setTimeout(() => {
-                window.location.href = 'index.php';
-            }, 5000);
+                // Rediriger après 5 secondes
+                setTimeout(() => {
+                    window.location.href = 'index.php';
+                }, 5000);
+            })
+            .catch(error => {
+                console.error('Erreur:', error);
+                alert('Une erreur est survenue lors de la confirmation. Veuillez réessayer.');
+            });
         });
     </script>
 </body>
