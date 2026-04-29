@@ -60,9 +60,33 @@
         <a href="index.php" class="btn">Retour à l'accueil</a>
     </div>
 
+    <!-- Bouton panier flottant -->
+    <div class="cart-button-container">
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 Panier (<span id="cart-count">0</span>)
+        </button>
+    </div>
+
+    <!-- Modal du panier -->
+    <div id="cart-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; overflow-y: auto;">
+        <div style="background: #222; color: #00ff00; padding: 30px; max-width: 800px; margin: 50px auto; border: 2px solid #00ff00;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>🛒 Votre Panier</h2>
+                <button onclick="toggleCart()" style="background: #c41e3a; color: white; border: none; padding: 10px 20px; font-size: 16px; cursor: pointer;">Fermer</button>
+            </div>
+            <div id="cart-content"></div>
+            <div style="margin-top: 30px; text-align: right;">
+                <button id="checkout-btn" onclick="goToCheckout()" style="background: #00ff00; color: #000; border: none; padding: 15px 30px; font-size: 16px; font-weight: bold; cursor: pointer; display: none;">
+                    Procéder au paiement
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Inclure les scripts à la fin du body -->
     <script src="background.js"></script>
     <script src="carousel.js"></script>
+    <script src="cart.js"></script>
 </body>
 
 </html>

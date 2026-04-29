@@ -409,3 +409,53 @@ a.btn:hover {
         height: 15px;
     }
 }
+
+/* Styles du panier */
+.cart-button-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+}
+
+.cart-btn {
+    background: #c41e3a;
+    color: white;
+    border: 2px solid #00ff00;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    font-family: 'Orbitron', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.cart-btn:hover {
+    background: #00ff00;
+    color: #000;
+    box-shadow: 0 0 20px #00ff00;
+}
+
+.buy-btn {
+    background: #00ff00;
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 10px;
+    font-family: 'Orbitron', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.buy-btn:hover {
+    background: #ccff00;
+    box-shadow: 0 0 15px #00ff00;
+}
+
+.buy-btn:active {
+    transform: scale(0.95);
+}
