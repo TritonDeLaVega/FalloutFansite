@@ -7,7 +7,7 @@ radioButton.addEventListener("click", function () {
     if (player === null) {
         // Créer et insérer l'iframe pour la barre de lecture
         player = document.createElement("iframe");
-        player.setAttribute("src", "https://archive.org/embed/rebuild-renew");
+        player.setAttribute("src", "https://archive.org/embed/fallout-3-galaxy-news-radio");
         player.setAttribute("width", "500");
         player.setAttribute("height", "60");
         player.setAttribute("frameborder", "0");
